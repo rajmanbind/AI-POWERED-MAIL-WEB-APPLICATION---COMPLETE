@@ -23,7 +23,7 @@ function CopilotWrapper({ children }: { children: React.ReactNode }) {
           hasShownError = true
           toast({
             title: '❌ AI Service Error',
-            description: 'OpenAI quota exceeded or service unavailable. Please check your API credits.',
+            description: 'CopilotKit service unavailable. Please check your API key.',
             variant: 'destructive',
           })
         }
@@ -48,7 +48,7 @@ function CopilotWrapper({ children }: { children: React.ReactNode }) {
           hasShownError = true
           toast({
             title: '❌ AI Service Error',
-            description: 'OpenAI quota exceeded. Please add credits to continue.',
+            description: 'CopilotKit quota exceeded. Please check your account.',
             variant: 'destructive',
           })
           event.preventDefault()
@@ -78,7 +78,7 @@ function CopilotWrapper({ children }: { children: React.ReactNode }) {
         hasShownError = true
         toast({
           title: '❌ AI Service Unavailable',
-          description: 'OpenAI quota exceeded. Please add credits to continue using AI features.',
+          description: 'CopilotKit service error. Please check your API key and quota.',
           variant: 'destructive',
         })
         event.preventDefault()
@@ -96,10 +96,7 @@ function CopilotWrapper({ children }: { children: React.ReactNode }) {
   }, [toast])
   
   return (
-    <CopilotKit 
-      runtimeUrl="/api/copilotkit"
-      transcribeAudioUrl="/api/copilotkit"
-    >
+    <CopilotKit publicApiKey="ck_pub_c3e8ff87a07ece939486a84fc6a1eb46">
       {children}
     </CopilotKit>
   )

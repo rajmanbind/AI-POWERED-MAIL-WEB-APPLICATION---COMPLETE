@@ -5,7 +5,7 @@ import { getServerSession } from 'next-auth/next'
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions)
@@ -14,7 +14,8 @@ export async function POST(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
     
-    await markAsRead(session.accessToken, params.id)
+    const { id } = await params
+    await markAsRead(session.accessToken, id)
     
     return NextResponse.json({ success: true })
   } catch (error: any) {
