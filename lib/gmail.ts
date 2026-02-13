@@ -58,17 +58,18 @@ export async function sendEmail(
   try {
     const gmail = await getGmailClient(accessToken)
     
-    // Build headers
+    // Build email headers
     const headers = [
       `To: ${to}`,
       cc ? `Cc: ${cc}` : null,
       bcc ? `Bcc: ${bcc}` : null,
       `Subject: ${subject}`,
+      'MIME-Version: 1.0',
       'Content-Type: text/plain; charset=utf-8',
     ].filter(h => h !== null)
     
-    // Join headers, add blank line, then body
-    const email = [...headers, '', body].join('\r\n')
+    // RFC 2822: Headers, blank line, then body
+    const email = headers.join('\r\n') + '\r\n\r\n' + body
     
     const encodedEmail = Buffer.from(email)
       .toString('base64')
