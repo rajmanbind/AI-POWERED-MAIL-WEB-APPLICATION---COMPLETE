@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useEmailStore } from '@/lib/store'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
-import { Search, Filter, X } from 'lucide-react'
+import { Search, Filter, X, Loader2 } from 'lucide-react'
 import {
   Popover,
   PopoverContent,
@@ -13,7 +13,7 @@ import {
 import { Label } from './ui/label'
 
 export function EmailHeader() {
-  const { searchQuery, setSearchQuery, filters, setFilters, resetFilters } = useEmailStore()
+  const { searchQuery, setSearchQuery, filters, setFilters, resetFilters, isLoading } = useEmailStore()
   
   const [sender, setSender] = useState(filters.sender || '')
   const [dateFrom, setDateFrom] = useState(filters.dateFrom || '')
@@ -59,7 +59,11 @@ export function EmailHeader() {
     <div className="border-b p-4 bg-background fixed md:relative top-0 left-0 right-0 z-20">
       <div className="flex items-center gap-2 pl-14 md:pl-0">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          {isLoading ? (
+            <Loader2 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground animate-spin" />
+          ) : (
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          )}
           <Input
             placeholder="Search emails..."
             className="pl-10 text-sm md:text-base"

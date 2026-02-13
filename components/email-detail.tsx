@@ -28,7 +28,7 @@ export function EmailDetail() {
   }
   
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full animate-in fade-in duration-300">
       {/* Header */}
       <div className="border-b p-3 md:p-4 bg-background">
         <div className="flex items-center justify-between mb-3 md:mb-4">

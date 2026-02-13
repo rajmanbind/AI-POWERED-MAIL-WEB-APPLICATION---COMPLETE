@@ -15,14 +15,25 @@ export function EmailList() {
     return null
   }
   
-  // Show loading state
+  // Show loading skeleton
   if (isLoading && emails.length === 0) {
     return (
-      <div className="flex items-center justify-center h-full text-muted-foreground">
-        <div className="text-center">
-          <div className="w-16 h-16 mx-auto mb-4 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
-          <p>Loading emails...</p>
-        </div>
+      <div className="flex flex-col h-full overflow-auto">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="border-b p-3 md:p-4 animate-pulse">
+            <div className="flex items-start justify-between gap-2 md:gap-4">
+              <div className="flex-1 min-w-0 space-y-2">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 bg-gray-200 dark:bg-gray-700 rounded" />
+                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32" />
+                </div>
+                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-3/4" />
+                <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-full" />
+              </div>
+              <div className="w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded" />
+            </div>
+          </div>
+        ))}
       </div>
     )
   }
@@ -41,14 +52,16 @@ export function EmailList() {
   
   return (
     <div className="flex flex-col h-full overflow-auto">
-      {emails.map((email) => (
+      {emails.map((email, index) => (
         <div
           key={email.id}
           className={cn(
-            'border-b p-3 md:p-4 cursor-pointer hover:bg-accent transition-colors',
+            'border-b p-3 md:p-4 cursor-pointer hover:bg-accent transition-all duration-200',
+            'animate-in fade-in slide-in-from-bottom-2',
             !email.isRead && 'bg-blue-50 dark:bg-blue-950/20',
             selectedEmail?.id === email.id && 'bg-accent'
           )}
+          style={{ animationDelay: `${index * 30}ms` }}
           onClick={() => setSelectedEmail(email)}
         >
           <div className="flex items-start justify-between gap-2 md:gap-4">
