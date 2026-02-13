@@ -96,7 +96,7 @@ function CopilotWrapper({ children }: { children: React.ReactNode }) {
   }, [toast])
   
   return (
-    <CopilotKit publicApiKey="ck_pub_c3e8ff87a07ece939486a84fc6a1eb46">
+    <CopilotKit publicApiKey={process.env.NEXT_PUBLIC_COPILOTKIT_API_KEY!}>
       {children}
     </CopilotKit>
   )
