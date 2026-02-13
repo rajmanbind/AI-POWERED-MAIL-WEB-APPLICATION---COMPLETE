@@ -107,15 +107,17 @@ export function MailClient() {
       </div>
       
       {/* AI Assistant Sidebar */}
-      <CopilotSidebar
-        defaultOpen={false}
-        clickOutsideToClose={true}
-        instructions="You are an AI assistant that helps users manage their emails. You can compose emails, search for emails, filter by date or sender, navigate between views, and reply to emails. When the user asks you to do something, use the appropriate action to control the UI. Always confirm what you did after taking an action."
-        labels={{
-          title: "Email Assistant",
-          initial: "Hi! I can help you manage your emails. Try asking me to:\n\n• Compose an email\n• Search for emails\n• Filter emails by date or sender\n• Open a specific email\n• Reply to an email",
-        }}
-      />
+      <div className="copilot-sidebar-wrapper">
+        <CopilotSidebar
+          defaultOpen={false}
+          clickOutsideToClose={true}
+          instructions="You are an AI assistant that helps users manage their emails. You can compose emails, search for emails, filter by date or sender, navigate between views, and reply to emails. When the user asks you to do something, use the appropriate action to control the UI. Always confirm what you did after taking an action."
+          labels={{
+            title: "Email Assistant",
+            initial: "Hi! I can help you manage your emails. Try asking me to:\n\n• Compose an email\n• Search for emails\n• Filter emails by date or sender\n• Open a specific email\n• Reply to an email",
+          }}
+        />
+      </div>
     </>
   )
 }

@@ -38,7 +38,7 @@ export function Sidebar() {
       {/* Overlay for mobile */}
       {isOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/50 z-30"
+          className="md:hidden fixed inset-0 bg-black/70 z-30"
           onClick={() => setIsOpen(false)}
         />
       )}

@@ -63,12 +63,12 @@ export async function sendEmail(
       cc ? `Cc: ${cc}` : '',
       bcc ? `Bcc: ${bcc}` : '',
       `Subject: ${subject}`,
-      'Content-Type: text/html; charset=utf-8',
+      'Content-Type: text/plain; charset=utf-8',
       '',
       body,
     ]
       .filter(Boolean)
-      .join('\n')
+      .join('\r\n')
     
     const encodedEmail = Buffer.from(email)
       .toString('base64')

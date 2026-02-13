@@ -86,3 +86,38 @@
   @apply text-muted-foreground;
 }
 
+/* Fix CopilotSidebar mobile layout */
+.copilot-sidebar-wrapper {
+  position: relative;
+  z-index: 50;
+}
+
+/* Fix sidebar header on mobile */
+@media (max-width: 768px) {
+  [class*="copilot-sidebar"] {
+    z-index: 50 !important;
+  }
+  
+  [class*="copilot-sidebar"] [class*="header"],
+  [class*="copilot-sidebar"] header {
+    padding: 1rem !important;
+    min-height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+  
+  [class*="copilot-sidebar"] [class*="title"],
+  [class*="copilot-sidebar"] h2 {
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Ensure close button is properly positioned */
+  [class*="copilot-sidebar"] button[class*="close"],
+  [class*="copilot-sidebar"] [class*="header"] button {
+    flex-shrink: 0 !important;
+  }
+}
