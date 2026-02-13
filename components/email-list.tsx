@@ -6,7 +6,7 @@ import { Mail, MailOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function EmailList() {
-  const { currentView, getFilteredEmails, sentEmails, selectedEmail, setSelectedEmail } = useEmailStore()
+  const { currentView, getFilteredEmails, sentEmails, selectedEmail, setSelectedEmail, isLoading } = useEmailStore()
   
   // Show sent emails when in sent view, otherwise show filtered inbox emails
   const emails = currentView === 'sent' ? sentEmails : getFilteredEmails()
@@ -15,6 +15,19 @@ export function EmailList() {
     return null
   }
   
+  // Show loading state
+  if (isLoading && emails.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-full text-muted-foreground">
+        <div className="text-center">
+          <div className="w-16 h-16 mx-auto mb-4 animate-spin rounded-full border-4 border-gray-200 border-t-blue-600" />
+          <p>Loading emails...</p>
+        </div>
+      </div>
+    )
+  }
+  
+  // Show empty state only when not loading
   if (emails.length === 0) {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground">

@@ -10,7 +10,7 @@ export async function getGmailClient(accessToken: string) {
 
 export async function fetchEmails(
   accessToken: string,
-  maxResults: number = 50,
+  maxResults: number = 100,
   labelIds: string[] = ['INBOX']
 ): Promise<Email[]> {
   try {
@@ -44,7 +44,7 @@ export async function fetchEmails(
 }
 
 export async function fetchSentEmails(accessToken: string): Promise<Email[]> {
-  return fetchEmails(accessToken, 50, ['SENT'])
+  return fetchEmails(accessToken, 100, ['SENT'])
 }
 
 export async function sendEmail(
