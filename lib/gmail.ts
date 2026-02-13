@@ -88,23 +88,6 @@ export async function sendEmail(
   }
 }
 
-export async function markAsRead(accessToken: string, messageId: string): Promise<void> {
-  try {
-    const gmail = await getGmailClient(accessToken)
-    
-    await gmail.users.messages.modify({
-      userId: 'me',
-      id: messageId,
-      requestBody: {
-        removeLabelIds: ['UNREAD'],
-      },
-    })
-  } catch (error) {
-    console.error('Error marking as read:', error)
-    throw error
-  }
-}
-
 function parseGmailMessage(message: any): Email {
   const headers = message.payload?.headers || []
   const getHeader = (name: string) =>
