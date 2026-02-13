@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useEmailStore } from '@/lib/store'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
@@ -19,6 +19,20 @@ export function EmailHeader() {
   const [dateFrom, setDateFrom] = useState(filters.dateFrom || '')
   const [dateTo, setDateTo] = useState(filters.dateTo || '')
   const [keyword, setKeyword] = useState(filters.keyword || '')
+  const [readStatus, setReadStatus] = useState<string>(
+    filters.isRead === undefined ? 'all' : filters.isRead ? 'read' : 'unread'
+  )
+  
+  // Sync local state with store filters (for AI-applied filters)
+  useEffect(() => {
+    setSender(filters.sender || '')
+    setDateFrom(filters.dateFrom || '')
+    setDateTo(filters.dateTo || '')
+    setKeyword(filters.keyword || '')
+    setReadStatus(
+      filters.isRead === undefined ? 'all' : filters.isRead ? 'read' : 'unread'
+    )
+  }, [filters])
   
   const activeFiltersCount = Object.keys(filters).length
   
@@ -28,6 +42,7 @@ export function EmailHeader() {
       dateFrom: dateFrom || undefined,
       dateTo: dateTo || undefined,
       keyword: keyword || undefined,
+      isRead: readStatus === 'all' ? undefined : readStatus === 'read',
     })
   }
   
@@ -36,6 +51,7 @@ export function EmailHeader() {
     setDateFrom('')
     setDateTo('')
     setKeyword('')
+    setReadStatus('all')
     resetFilters()
   }
   
@@ -91,6 +107,19 @@ export function EmailHeader() {
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                 />
+              </div>
+              
+              <div>
+                <Label>Status</Label>
+                <select
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  value={readStatus}
+                  onChange={(e) => setReadStatus(e.target.value)}
+                >
+                  <option value="all">All emails</option>
+                  <option value="unread">Unread only</option>
+                  <option value="read">Read only</option>
+                </select>
               </div>
               
               <div className="grid grid-cols-2 gap-2">
