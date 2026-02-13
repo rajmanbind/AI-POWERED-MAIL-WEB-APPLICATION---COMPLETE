@@ -96,6 +96,33 @@ npm run dev
 
 Open http://localhost:3000
 
+## 🌍 Live Demo
+
+**Production URL:** https://ai-powered-mail-web-application-complete-77cwktw28.vercel.app
+
+### For Evaluators: How to Access
+
+⚠️ **Important:** Due to Google OAuth restrictions for sensitive scopes (Gmail access), the app is currently in **Testing mode**.
+
+**Option 1: Use Your Personal Gmail** (Recommended)
+1. Visit the live demo URL above
+2. Click "Sign in with Google"
+3. Use ANY Gmail account you own
+4. Google will show a warning about unverified app - click "Continue" → "Advanced" → "Go to app (unsafe)"
+5. Grant Gmail permissions
+6. ✅ App works immediately!
+
+**Option 2: Request Test User Access**
+If you prefer to use your company email:
+1. Email me your Gmail address (must be active Google account)
+2. I'll add you as a test user in Google Console
+3. Within 5 minutes, you can sign in
+
+**Option 3: Watch Video Demo** (if you prefer not to grant Gmail access)
+- Video demo showing all features: [Link will be added]
+
+**Note:** Publishing to production (make app available to everyone) requires Google verification which takes 3-7 business days. For evaluation purposes, testing mode with the workarounds above is fully functional.
+
 ## 📖 How to Use
 
 ### Sign In
