@@ -25,7 +25,8 @@ export function useCopilotActions() {
     value: {
       currentView,
       selectedEmailSubject: selectedEmail?.subject,
-      selectedEmailFrom: selectedEmail?.from,
+      selectedEmailFromName: selectedEmail?.from.name,
+      selectedEmailFromEmail: selectedEmail?.from.email,
       totalEmails: emails.length,
       unreadCount: emails.filter(e => !e.isRead).length,
     },
@@ -34,13 +35,13 @@ export function useCopilotActions() {
   // Action: Compose and fill email form
   useCopilotAction({
     name: 'composeEmail',
-    description: 'Open compose view and fill in the email form with provided details. This action visibly fills the compose form fields.',
+    description: 'Open compose view and fill in the email form with provided details. This action visibly fills the compose form fields. If user says "send email to this" or "email this person" while viewing an email, use the selectedEmailFromEmail as the recipient.',
     parameters: [
       {
         name: 'to',
         type: 'string',
-        description: 'Recipient email address',
-        required: true,
+        description: 'Recipient email address. If not provided and there is a selectedEmailFromEmail in context, use that.',
+        required: false,
       },
       {
         name: 'subject',
@@ -62,8 +63,15 @@ export function useCopilotActions() {
       },
     ],
     handler: async ({ to, subject, body, cc }) => {
+      // If 'to' is not provided, use the selected email's sender
+      const recipient = to || (selectedEmail ? selectedEmail.from.email : '')
+      
+      if (!recipient) {
+        return 'Please specify a recipient email address or open an email first.'
+      }
+      
       const composeData: ComposeEmail = {
-        to,
+        to: recipient,
         subject,
         body,
         cc: cc || undefined,
@@ -71,7 +79,8 @@ export function useCopilotActions() {
       setComposeData(composeData)
       setCurrentView('compose')
       
-      return `Opened compose view and filled in: To: ${to}, Subject: ${subject}`
+      const recipientName = to ? to : (selectedEmail ? selectedEmail.from.name : recipient)
+      return `Opened compose view and filled in: To: ${recipientName} (${recipient}), Subject: ${subject}`
     },
   })
 
