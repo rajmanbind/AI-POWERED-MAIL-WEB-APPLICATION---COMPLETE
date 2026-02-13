@@ -51,7 +51,7 @@ export function EmailList() {
   }
   
   return (
-    <div className="flex flex-col h-full overflow-auto">
+    <div className="flex flex-col h-full overflow-auto pt-2">
       {emails.map((email, index) => (
         <div
           key={email.id}
