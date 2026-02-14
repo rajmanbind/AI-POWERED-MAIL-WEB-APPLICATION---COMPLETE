@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useCallback, useRef } from 'react'
-import { useSession } from 'next-auth/react'
+import { useSession, signOut } from 'next-auth/react'
 import { useEmailStore } from '@/lib/store'
 import { Sidebar } from '@/components/sidebar'
 import { EmailHeader } from '@/components/email-header'
@@ -10,10 +10,12 @@ import { EmailDetail } from '@/components/email-detail'
 import { ComposeEmail } from '@/components/compose-email'
 import { useCopilotActions } from '@/lib/copilot-actions'
 import { CopilotSidebar } from '@copilotkit/react-ui'
+import { useToast } from '@/hooks/use-toast'
 import '@copilotkit/react-ui/styles.css'
 
 export function MailClient() {
   const { data: session } = useSession()
+  const { toast } = useToast()
   const currentView = useEmailStore(state => state.currentView)
   const setEmails = useEmailStore(state => state.setEmails)
   const setSentEmails = useEmailStore(state => state.setSentEmails)
@@ -33,6 +35,21 @@ export function MailClient() {
     try {
       // Fetch inbox
       const inboxResponse = await fetch('/api/emails?type=inbox')
+      
+      if (inboxResponse.status === 401) {
+        const { error } = await inboxResponse.json()
+        if (error?.includes('Invalid Credentials')) {
+          toast({
+            title: "Session Expired",
+            description: "Your session has expired. Please sign in again.",
+            variant: "destructive",
+          })
+          // Sign out and redirect to sign in page
+          setTimeout(() => signOut({ callbackUrl: '/auth/signin' }), 2000)
+          return
+        }
+      }
+      
       if (inboxResponse.ok) {
         const { emails } = await inboxResponse.json()
         setEmails(emails)
@@ -46,11 +63,16 @@ export function MailClient() {
       }
     } catch (error) {
       console.error('Error fetching emails:', error)
+      toast({
+        title: "Error",
+        description: "Failed to fetch emails. Please try again.",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
       fetchingRef.current = false
     }
-  }, [setEmails, setSentEmails, setIsLoading])
+  }, [setEmails, setSentEmails, setIsLoading, toast])
   
   // Fetch emails on mount and set up interval
   useEffect(() => {
